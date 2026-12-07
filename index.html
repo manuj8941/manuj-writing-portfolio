@@ -551,7 +551,7 @@
   </footer>
 
   <script>
-    function openMainTab(tabName) {
+    function openMainTab(tabName, shouldScroll = true) {
       const tabs = document.querySelectorAll(".main-tab-btn");
       const panels = document.querySelectorAll(".tab-panel");
       tabs.forEach((btn) => {
@@ -565,7 +565,14 @@
       if (history.replaceState) {
         history.replaceState(null, "", "#" + tabName);
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (shouldScroll) {
+        const mainEl = document.querySelector("main.container");
+        const navEl = document.querySelector(".section-nav-bar");
+        if (mainEl && navEl) {
+          const workTop = mainEl.getBoundingClientRect().top + window.scrollY - navEl.offsetHeight;
+          window.scrollTo({ top: Math.max(0, workTop), behavior: "smooth" });
+        }
+      }
     }
 
     function setGuideLang(lang) {
@@ -582,10 +589,33 @@
       btns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
     }
 
+    // Disallow context menu, selection, drag, copy, and save/source shortcuts
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
+    document.addEventListener("selectstart", (e) => e.preventDefault());
+    document.addEventListener("copy", (e) => e.preventDefault());
+    document.addEventListener("cut", (e) => e.preventDefault());
+    document.addEventListener("dragstart", (e) => e.preventDefault());
+    document.addEventListener("keydown", (e) => {
+      const key = (e.key || "").toLowerCase();
+      if (key === "f12") {
+        e.preventDefault();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey) {
+        if (["c", "x", "u", "s", "a", "p"].includes(key)) {
+          e.preventDefault();
+          return;
+        }
+        if (e.shiftKey && ["i", "j", "c"].includes(key)) {
+          e.preventDefault();
+        }
+      }
+    });
+
     window.addEventListener("DOMContentLoaded", () => {
       const hash = window.location.hash.replace("#", "");
       if (["audit", "cpgrams", "videos"].includes(hash)) {
-        openMainTab(hash);
+        openMainTab(hash, false);
       }
     });
   </script>

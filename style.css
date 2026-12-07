@@ -30,6 +30,17 @@ body {
   font-size: 16.5px;
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
 }
 
 a {
@@ -774,6 +785,13 @@ footer strong {
   }
   .mobile-arrow-down {
     display: block;
+  }
+  .section-nav-inner {
+    padding: 0.45rem 1rem;
+    gap: 0.42rem;
+  }
+  .main-tab-btn {
+    padding: 0.48rem 0.78rem;
   }
   .section-nav-inner,
   .rules-strip,
