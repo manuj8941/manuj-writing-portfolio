@@ -589,11 +589,20 @@
       btns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
     }
 
-    // Disallow context menu, selection, drag, copy, and save/source shortcuts
+    // Allow text selection while blocking copy, right-click, drag, and save shortcuts
     document.addEventListener("contextmenu", (e) => e.preventDefault());
-    document.addEventListener("selectstart", (e) => e.preventDefault());
-    document.addEventListener("copy", (e) => e.preventDefault());
-    document.addEventListener("cut", (e) => e.preventDefault());
+    document.addEventListener("copy", (e) => {
+      if (e.clipboardData) {
+        e.clipboardData.setData("text/plain", "");
+      }
+      e.preventDefault();
+    });
+    document.addEventListener("cut", (e) => {
+      if (e.clipboardData) {
+        e.clipboardData.setData("text/plain", "");
+      }
+      e.preventDefault();
+    });
     document.addEventListener("dragstart", (e) => e.preventDefault());
     document.addEventListener("keydown", (e) => {
       const key = (e.key || "").toLowerCase();
@@ -602,7 +611,7 @@
         return;
       }
       if (e.ctrlKey || e.metaKey) {
-        if (["c", "x", "u", "s", "a", "p"].includes(key)) {
+        if (["c", "x", "u", "s", "p"].includes(key)) {
           e.preventDefault();
           return;
         }
